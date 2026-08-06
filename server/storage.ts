@@ -72,8 +72,13 @@ export class MemStorage implements IStorage {
     const id = this.currentCalculationId++;
     const loanCalculation: LoanCalculation = {
       id,
-      ...calculation,
-      createdAt: new Date()
+      loanAmount: calculation.loanAmount,
+      interestRate: calculation.interestRate,
+      loanTermMonths: calculation.loanTermMonths,
+      extraPayment: calculation.extraPayment ?? "0",
+      currency: calculation.currency ?? "USD",
+      userId: calculation.userId ?? null,
+      createdAt: new Date(),
     };
     this.loanCalculations.set(id, loanCalculation);
     return loanCalculation;
